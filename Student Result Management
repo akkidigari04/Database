@@ -1,0 +1,40 @@
+-- Create tables
+CREATE TABLE Students (
+  StudentID INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Department VARCHAR(30),
+  Year INT,
+  Email VARCHAR(50)
+);
+
+CREATE TABLE Subjects (
+  SubjectID INT PRIMARY KEY,
+  SubjectName VARCHAR(50),
+  Credits INT
+);
+
+CREATE TABLE Marks (
+  StudentID INT,
+  SubjectID INT,
+  MarksObtained INT,
+  FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+  FOREIGN KEY (SubjectID) REFERENCES Subjects(SubjectID)
+);
+
+-- Insert sample data
+INSERT INTO Students VALUES (1, 'Akansha Digari', 'CSE', 3, 'akansha@example.com');
+INSERT INTO Subjects VALUES (101, 'DBMS', 4), (102, 'OS', 3), (103, 'Networks', 3);
+INSERT INTO Marks VALUES (1, 101, 88), (1, 102, 76), (1, 103, 92);
+
+-- Query: Calculate average marks of each student
+SELECT s.Name, AVG(m.MarksObtained) AS Average_Marks
+FROM Students s
+JOIN Marks m ON s.StudentID = m.StudentID
+GROUP BY s.Name;
+
+-- Query: Retrieve students scoring above 80 in DBMS
+SELECT s.Name, m.MarksObtained
+FROM Students s
+JOIN Marks m ON s.StudentID = m.StudentID
+JOIN Subjects sub ON sub.SubjectID = m.SubjectID
+WHERE sub.SubjectName = 'DBMS' AND m.MarksObtained > 80;
